@@ -37,7 +37,10 @@ All error responses follow this shape:
 | 403 | `FEATURE_LOCKED` | This feature (e.g. link opens) needs a paid plan. The key is fine. | Same as `FREE_TIER_RESTRICTED`. |
 | 403 | `FREE_TIER_RESTRICTED` | Endpoint requires a paid plan (starter or higher). The key is fine. | Tell the user: "This needs a paid plan ({requiredTier} or higher): https://litehost.io/dashboard?upgrade=plans". DO NOT retry and DO NOT sign in again. |
 | 403 | `PROJECT_LIMIT_REACHED` | Active project count equals the plan limit. | Follow `utils/quotas.md`. |
-| 403 | `STORAGE_LIMIT_REACHED` | Total storage of active projects equals the plan limit. | Follow `utils/quotas.md`. |
+| 409 | `VERSION_CONFLICT` | The publication changed. | Refresh and confirm the intended change before retrying. |
+| 409 | `INACTIVE_PROJECT` | The project is inactive. | Check its status and ask before restoring it. |
+| 423 | `VERSION_LOCKED` | The live version is locked. | Ask the owner to unlock it in dashboard Settings > Versions. |
+| 403 | `STORAGE_LIMIT_REACHED` | Projected published bytes would exceed the plan limit. | Follow `utils/quotas.md`. |
 | 404 | — | Resource not found. | Verify the ID with the user. If unknown, list the resource type (projects, domains, workspaces) and let them pick. |
 | 409 | — | Slug conflict — another project already uses that slug. | Ask the user for a different slug and retry. |
 | 409 | `ALREADY_CLAIMED` | Temp project was already claimed. | The project is already in the user's account. No action needed — inform the user. |

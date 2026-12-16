@@ -46,7 +46,7 @@ curl https://connect.litehost.io/v1/user \
 | `plan.tier` | One of: `free`, `starter`, `pro`, `agency` (`scale` only on older accounts). New accounts are on a 7-day Pro trial. |
 | `quota.projects.used` | Active (non-archived) project count. |
 | `quota.projects.limit` | Max allowed. `-1` means unlimited. |
-| `quota.storage.usedBytes` | Bytes used by active projects only. |
+| `quota.storage.usedBytes` | Bytes in live uploads across non-archived projects, including paused links. History is excluded. |
 | `quota.storage.limitBytes` | Max allowed. `-1` means unlimited. |
 | `unlimited` | When `true`, no cap on that resource. |
 

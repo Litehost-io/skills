@@ -1,6 +1,6 @@
 # Deployment History
 
-Retrieve all deployment versions for a project, newest first.
+List versions available under the effective plan. The live version counts toward the limit of 5 versions on Starter, 10 on Pro (including the trial) and 20 on Agency or legacy Scale. The active version comes first. Saved versions follow in descending version order. After rollback, a higher version number may be saved. Read the status field to identify the live version. Restore in dashboard Settings > Versions.
 
 ## Endpoint
 
@@ -32,8 +32,8 @@ curl https://connect.litehost.io/v1/projects/{projectId}/status \
   "status": "success",
   "data": [
     {
-      "deploymentId": "dep_v3",
-      "version": 3,
+      "deploymentId": "dep_v1",
+      "version": 1,
       "status": "active",
       "sizeBytes": 204800,
       "createdAt": "..."
@@ -49,7 +49,7 @@ curl https://connect.litehost.io/v1/projects/{projectId}/status \
 }
 ```
 
-`status` values: `active` (currently live), `ready` (previous version, kept in history).
+`status` values: `active` (currently live), `ready` (saved version).
 
 ## Error Handling
 

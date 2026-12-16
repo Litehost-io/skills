@@ -119,8 +119,12 @@ quotas (`utils/quotas.md`).
 
 ## Plans
 
+Free users can replace files from dashboard Settings > Versions and keep the same URL. Free keeps only the current version. Connect and MCP updates require Starter or higher. The live version counts toward the limit of 5 versions on Starter, 10 on Pro (including the trial) and 20 on Agency or legacy Scale. Restore saved versions in the dashboard. At the limit a new upload replaces the oldest saved version.
+
+Only the live upload of each non-archived project counts toward storage. This includes paused links. Saved versions take no quota. For replacements, follow `utils/quotas.md` even when the account is at its limit.
+
 New accounts get Pro free for 7 days. On Free, the API allows: listing, viewing, creating and
-deleting projects, claiming temp projects, and `GET /v1/user`. Pushing new versions, changing
+deleting projects, claiming temp projects, and `GET /v1/user`. Pushing new versions through Connect, changing
 settings, QR codes, link opens, archive/unarchive, domains and workspaces need a paid plan
 (`FREE_TIER_RESTRICTED` or `FEATURE_LOCKED`).
 That error means the key is fine: tell the user and link https://litehost.io/dashboard?upgrade=plans.

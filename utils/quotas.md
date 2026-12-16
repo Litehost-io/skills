@@ -3,34 +3,18 @@
 ALWAYS call `GET /v1/user` and check both limits before creating or restoring a project:
 
 - `data.quota.projects` — active (non-archived) project count vs limit
-- `data.quota.storage` — bytes used by active projects vs limit
+- `data.quota.storage` — published upload bytes across non-archived projects vs limit
 
 If `unlimited` is `true` for a resource, skip that check. Archived projects do NOT count toward either limit.
 
-## When a Limit Is Reached
+## Replacing a file
 
-Error codes: `PROJECT_LIMIT_REACHED`, `STORAGE_LIMIT_REACHED`.
+Only the live upload of each non-archived project counts toward storage. This includes paused links. Saved versions take no quota. A replacement uses the existing project slot. Compute projected bytes as published bytes minus the outgoing live upload plus the incoming upload. A ZIP counts at its uploaded size. If a size is unknown, let the API check the limit.
 
-Follow this sequence in order. DO NOT skip steps or jump to "upgrade".
+A 5 MB file can replace another 5 MB file on a Free account with no other published content. Use the dashboard on Free. API replacement requires Starter or higher.
 
-### Step 1 — Explain
+## When a limit is reached
 
-Tell the user which limit they hit and their current numbers.
-Example: "You've used 5 of 5 project slots. You need to free a slot before creating a new project."
-
-### Step 2 — Offer to archive
-
-List the user's active projects (`GET /v1/projects`). Ask which ones they no longer need active. Archive those via `actions/archive-project.md`. Then retry the original operation.
-
-### Step 3 — Offer to replace
-
-If the user wants to keep all projects active, offer to replace an existing project's content with the new files using `actions/replace-project.md`. This reuses the slot and URL.
-
-### Step 4 — Suggest upgrade (last resort only)
-
-Only after the user declines both Step 2 and Step 3, say:
-"You can upgrade your plan at https://litehost.io/dashboard for more capacity."
-
-## Golden Rule
-
-Always keep the user moving forward. Never dead-end on a limit error.
+- For `PROJECT_LIMIT_REACHED`, explain the current project count. Offer replacement only if the user wants to change the content at an existing URL.
+- For `STORAGE_LIMIT_REACHED`, explain the projected size and suggest a smaller file. Deleting history cannot free quota.
+- If more capacity is needed, discuss archiving an unused project or changing plans. Connect archiving requires a paid plan. Confirm which link may go offline before archiving anything.
