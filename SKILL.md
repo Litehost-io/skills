@@ -1,6 +1,6 @@
 ---
 name: litehost-connect
-version: 4.2.0
+version: 4.2.1
 author: Litehost
 license: MIT
 description: >

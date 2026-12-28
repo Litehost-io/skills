@@ -36,6 +36,8 @@ No authentication required.
 | zipIndexHtmlPath | string | no | Homepage path inside a ZIP when it contains multiple HTML files. |
 | asFileBundle | boolean | no | Set `true` to force file-bundle mode. |
 
+Temporary links are always public. For a password or a private link, use `create-project.md` with a saved key (passwords need a paid plan).
+
 ### Example
 
 ```bash
@@ -122,6 +124,7 @@ scripts/litehost.sh api POST /v1/projects/claim/{claimToken}
 | Status | Code | Action |
 |---|---|---|
 | 400 | `ZIP_MULTIPLE_HTML` | Present `htmlPaths` to user, retry with `zipIndexHtmlPath`. |
+| 400 | `TEMP_LINK_PUBLIC_ONLY` | A password or a non-public access was sent to `/v1/projects/temp`. Use `create-project.md` to protect a link. Ask the user before publishing it public. |
 | 401 | `API_KEY_*` | Follow `utils/auth.md`. Or just give the user `claimUrl`. |
 | 403 | `PROJECT_LIMIT_REACHED` | Follow `utils/quotas.md`. |
 | 403 | `STORAGE_LIMIT_REACHED` | Follow `utils/quotas.md`. |
