@@ -33,10 +33,15 @@ All error responses follow this shape:
 | Status | Code | Meaning | Required Action |
 |---|---|---|---|
 | 400 | `ZIP_MULTIPLE_HTML` | ZIP contains multiple HTML files and no `zipIndexHtmlPath` was provided. | Read the `htmlPaths` array from the response. Present the paths to the user. Ask which is the homepage. Retry with `zipIndexHtmlPath` set to their choice. |
+| 400 / 422 | `PASSWORD_REQUIRED` | Access `password` needs a password that is not empty or only spaces. Nothing was saved. | Ask the user for one. When updating, leave out `password` to keep the current one. NEVER make the link public to get past this. |
+| 400 / 422 | `PASSWORD_NOT_APPLIED` | A password was sent without access `password`, so it would protect nothing. Nothing was saved. | Send access `password` and the password together. |
+| 400 | `INVALID_ACCESS` | Access is not `public`, `password` or `private`. | Fix the value and retry. |
+| 400 | `TEMP_LINK_PUBLIC_ONLY` | Temporary links are always public. | Use `actions/create-project.md` to protect a link. Ask the user before publishing it public. |
 | 401 | `API_KEY_*`, `OTP_*` | See the table above. | Follow `utils/auth.md`. |
-| 403 | `FEATURE_LOCKED` | This feature (e.g. link opens) needs a paid plan. The key is fine. | Same as `FREE_TIER_RESTRICTED`. |
+| 403 | `FEATURE_LOCKED` | This feature (e.g. link opens, passwords) needs a paid plan. The key is fine. | Same as `FREE_TIER_RESTRICTED`. |
 | 403 | `FREE_TIER_RESTRICTED` | Endpoint requires a paid plan (starter or higher). The key is fine. | Tell the user: "This needs a paid plan ({requiredTier} or higher): https://litehost.io/dashboard?upgrade=plans". DO NOT retry and DO NOT sign in again. |
 | 403 | `PROJECT_LIMIT_REACHED` | Active project count equals the plan limit. | Follow `utils/quotas.md`. |
+| 409 | `ACCESS_CONFLICT` | Another request changed who can open the link at the same time. Nothing was saved. | Read the project again and confirm the change with the user before retrying. |
 | 409 | `VERSION_CONFLICT` | The publication changed. | Refresh and confirm the intended change before retrying. |
 | 409 | `INACTIVE_PROJECT` | The project is inactive. | Check its status and ask before restoring it. |
 | 423 | `VERSION_LOCKED` | The live version is locked. | Ask the owner to unlock it in dashboard Settings > Versions. |
